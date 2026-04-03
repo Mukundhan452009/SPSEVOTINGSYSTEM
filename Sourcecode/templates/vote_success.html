@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote Submitted - SecureVote</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4));
+            z-index: -1;
+        }
+
+        /* Page Transition */
+        .page-container {
+            animation: slideIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Success Box */
+        .success-box {
+            max-width: 550px;
+            width: 100%;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .success-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #28a745, #20c997, #28a745);
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        /* Animated Check Icon */
+        .check-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            animation: pulse 2s infinite, checkPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.4);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 0 0 0 20px rgba(40, 167, 69, 0);
+            }
+        }
+
+        @keyframes checkPop {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .check-icon i {
+            font-size: 3.5rem;
+            color: white;
+            animation: checkRotate 0.5s ease 0.3s backwards;
+        }
+
+        @keyframes checkRotate {
+            from {
+                transform: rotate(-180deg);
+                opacity: 0;
+            }
+            to {
+                transform: rotate(0);
+                opacity: 1;
+            }
+        }
+
+        /* Title */
+        .success-card h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #28a745;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.5s ease 0.2s backwards;
+        }
+
+        /* Message */
+        .success-card p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.5s ease 0.3s backwards;
+        }
+
+        /* Thank You Message */
+        .thankyou-message {
+            background: rgba(40, 167, 69, 0.1);
+            border-radius: 15px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.5s ease 0.4s backwards;
+        }
+
+        .thankyou-message i {
+            color: #28a745;
+            margin-right: 0.5rem;
+        }
+
+        .thankyou-message p {
+            margin-bottom: 0;
+            color: #28a745;
+            font-weight: 500;
+        }
+
+        /* Button */
+        .logout-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            animation: fadeInUp 0.5s ease 0.5s backwards;
+            border: none;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .logout-btn i {
+            font-size: 1.1rem;
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #28a745;
+            position: absolute;
+            animation: confettiFall 3s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Vote Count Display */
+        .vote-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+            animation: fadeInUp 0.5s ease 0.6s backwards;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat .number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #28a745;
+        }
+
+        .stat .label {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Back to Home Link */
+        .home-link {
+            display: block;
+            margin-top: 1.5rem;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            animation: fadeInUp 0.5s ease 0.7s backwards;
+        }
+
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .success-card {
+                padding: 1.5rem;
+            }
+            .check-icon {
+                width: 70px;
+                height: 70px;
+            }
+            .check-icon i {
+                font-size: 2.5rem;
+            }
+            .success-card h2 {
+                font-size: 1.5rem;
+            }
+            .vote-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Background -->
+    <div class="video-background">
+        <video autoplay muted loop>
+            <source src="{{ url_for('static', filename='videos/login.mp4') }}" type="video/mp4">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-a-voting-box-32876-large.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="overlay"></div>
+
+    <div class="page-container">
+        <div class="success-box">
+            <div class="success-card">
+                <!-- Animated Check Icon -->
+                <div class="check-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+
+                <!-- Success Message -->
+                <h2>Vote Submitted Successfully!</h2>
+                
+                <div class="thankyou-message">
+                    <i class="fas fa-heart"></i>
+                    <p>Thank you for participating in the democratic process!</p>
+                </div>
+
+                <p>Your vote has been recorded securely on the blockchain. Every vote counts in shaping our future.</p>
+
+                <!-- Vote Statistics -->
+                <div class="vote-stats" id="voteStats">
+                    <div class="stat">
+                        <div class="number" id="totalVotes">--</div>
+                        <div class="label">Total Votes Cast</div>
+                    </div>
+                    <div class="stat">
+                        <div class="number" id="yourVote">1</div>
+                        <div class="label">Your Contribution</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+
+                <a href="{{ url_for('home') }}" class="home-link">
+                    <i class="fas fa-home"></i> Return to Homepage
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#28a745', '#20c997', '#34ce57', '#5cb85c', '#4cae4c'];
+            const container = document.body;
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.width = Math.random() * 8 + 4 + 'px';
+                confetti.style.height = Math.random() * 8 + 4 + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+                container.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 4000);
+            }
+        }
+
+        // Fetch total votes count
+        async function fetchTotalVotes() {
+            try {
+                const response = await fetch('/api/stats');
+                const data = await response.json();
+                document.getElementById('totalVotes').textContent = data.votesCast || 0;
+            } catch (error) {
+                console.error('Error fetching votes:', error);
+                document.getElementById('totalVotes').textContent = '--';
+            }
+        }
+
+        // Start confetti on page load
+        window.addEventListener('load', () => {
+            createConfetti();
+            fetchTotalVotes();
+            
+            // Refresh every 5 seconds
+            setInterval(fetchTotalVotes, 5000);
+        });
+
+        // Add floating animation to the success card
+        const card = document.querySelector('.success-card');
+        let floatDirection = 1;
+        let floatPosition = 0;
+        
+        setInterval(() => {
+            floatPosition += 0.5 * floatDirection;
+            if (Math.abs(floatPosition) > 5) {
+                floatDirection *= -1;
+            }
+            card.style.transform = `translateY(${floatPosition}px)`;
+        }, 50);
+    </script>
+</body>
+</html>

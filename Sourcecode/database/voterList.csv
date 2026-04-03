@@ -1,0 +1,9 @@
+voter_id,Name,Gender,Zone,City,DOB,Passw,Aadhaar,Email,hasVoted,isVerified,AdmissionNo
+10001,Anusha K,Female,South,madurai,2008-04-06,123456,,anushaphd99@gmail.com,0,1,123456
+10002,Shalu,Female,South,madurai,2008-04-07,789456,,anushaphd99@gmail.com,1,1,789456
+10003,MK,Male,slaem ,sps,2008-04-01,7412,,,0,1,7412
+10004,MK,Male,slaem ,sps,2008-04-03,232,,,0,1,232
+10005,MK,Female,slaem ,sps,2008-04-02,5478,,mukundhans990@gmail.com,1,1,5478
+10006,MK,Female,slaem ,sps,2008-04-03,8965,,,1,1,8965
+10007,srk,Female,slaem ,sps,2008-04-02,123,,mk4576@gmail.com,0,1,123
+10008,MK,Male,slaem ,sps,2008-04-04,2569,,,1,1,2569
